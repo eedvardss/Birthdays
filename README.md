@@ -1,31 +1,123 @@
-# Whatsapp Birthday and Nameday messenger
-#### Video Demo:  <https://youtu.be/YL7r0Hn-G5Q>
-#### Description:
-Very often I struggle with remembering to send a "Happy birthday" message to my friends on their birthdays or namedays. Sometimes when I do remember their birthday, I put off sending message for later, which leads me to forget again. With this in mind, I thought that this would be the time to put a stop to that, by creating a program that does that for me. This program sends a random message from 5 different lists based on the persons tier level (1) which I had chosen previously. Every time I startup my computer, the application gets started.
+<div align="center">
 
-# How the application works?:
+# WhatsApp Birthday & Nameday Messenger
 
-I have 4 python files. -people.py, messages.py, sendmessage.py, project.py
+**Never forget a birthday again.**
 
-***People.py*** In this codes's terminal, I have the option to add;edit;delete a person from my dictionary. When creating a person it asks for Name, Phone number, Birthday month, Birthday day and Tier level # (1).It then compares the name to all of the names inside varda_dienas.csv, and checks if it matches any  of the names, if it does it also adds a nameday date to the person. This person is then added to Documents/data/people.json file, I chose to place the json files there as this folder is easily acessible and does not take place on desktop or some other random folder, for users to work, they'd have to add a data folder to Documents. The edit function allows to edit any of the already added persons, and the delete function allows to delete persons.
+A Python automation that sends a personalised WhatsApp greeting on your friends' birthdays and Latvian namedays.
 
-***Messages.py*** This code allows to add or delete messages to any of tiers through 1-5.
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium&logoColor=white)
+![WhatsApp](https://img.shields.io/badge/WhatsApp_Web-automation-25D366?logo=whatsapp&logoColor=white)
+![pytest](https://img.shields.io/badge/tested_with-pytest-0A9EDC?logo=pytest&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 
-***Sendmessage.py*** This is the part of the code, where the actual message sending via WhatsApp happen. By using Selenium libaries, I can easily automate tasks on any of browsers. For my program, I have chosen to work with chrome, as it is the most basic. I have put the program in headless mode to not disrupt the user. When a message needs to be sent it starts WhatsApp class and launches WhatsApp Web via Chrome, it then automatically logs in the users whatsapp(3), which is possible to the Users saved Data folder in Chromes local folders. It then uses search_contact to find the person having birthday/nameday by searching their phone number in the search bar, it then selects the messagebox, and sends a one of the messages randomly for the persons tier level. When this is done, the program stops. It is started on the next launch again.
+<br />
 
-***Project.py*** This is the main part of the code, which starts by checking today's date using datetime library. Loads the people.json in, and checks if any of the birthday/nameday dates matches today's date. If it does, and the status of the person is sent: "no", it does ***Sendmessage.py*** and then changes sent:"no", to sent:"yes", so it does not try to send again.
+<a href="https://youtu.be/YL7r0Hn-G5Q">
+  <img alt="Watch the video demo on YouTube" src="https://img.youtube.com/vi/YL7r0Hn-G5Q/maxresdefault.jpg" width="720" />
+</a>
 
-I would like to mention, that for the program to be portable, I made the program automatically get users desktop name using os library with this line "user_name = os.getenv("USERNAME") or "default_user"", so it can automatically input it here. /Users/{user_name}/AppData/ or any other place it is needed.
+<sub>▶ Click to watch the video demo</sub>
 
+</div>
 
-* 1) I implemented tier levels, because I do not want to send the same type of message, for example, to my grandparents as to my school friends. Logically they will differ in how I write to them. Sometimes I need to send more formal greetings, or maybe something silly, that's why I implemented tiers 1-5.
+---
 
-* 2) Headless mode is an argument to make the browser not visible, thus making the application work in the background without interrupting the user.
+## About
 
-* 3) User must sync/login in WhatsApp Web once, before using the program for the first time, to save user data.
+I often remembered a friend's birthday, decided to text them *later*, and then forgot again. This project fixes that. It runs quietly every time the computer starts. If today is someone's birthday or nameday, it opens WhatsApp Web in the background and sends them a message.
 
-# Usage:
-1) Place my given data folder inside their pc's Documents folder
-2) Adds persons and messages via terminal
-3) Places my compiled .exe file inside startup folder. It can be done, by pressing Win+R and typing "shell:startup", and just drag in the exe file there. This will make it start every time computer is launched.
-4) That's it!
+Greetings are grouped into **tiers**. Your grandparents get a warm, formal message, and your school friends get something sillier. Each send picks a random message from that person's tier, so greetings don't repeat word for word.
+
+## Features
+
+- **Birthdays and namedays.** Namedays are matched automatically against the Latvian nameday calendar (`varda_dienas.csv`).
+- **Five message tiers.** Each person has a tier from 1 to 5, and each tier has its own pool of messages.
+- **Random message choice.** A random greeting is picked from the person's tier.
+- **Runs in the background.** Headless Chrome drives WhatsApp Web without opening a visible window.
+- **Sends once.** A `sent` flag on each person stops the same greeting from being sent twice.
+- **Command-line management.** You add, edit and delete people and messages from the terminal.
+- **Unit tests** with pytest.
+
+## How it works
+
+```mermaid
+flowchart LR
+    S[Computer startup] --> P[project.py]
+    P --> J[(people.json)]
+    P -->|birthday or nameday today<br/>and not yet sent| T[(tierN.json)]
+    T -->|random message| W[sendmessage.py<br/>Selenium · headless Chrome]
+    W --> WA[WhatsApp Web]
+    W -->|mark sent| J
+```
+
+| File | Description |
+|---|---|
+| [`project.py`](project.py) | Entry point. Checks today's date against everyone's birthday and nameday and sends greetings that are due. |
+| [`sendmessage.py`](sendmessage.py) | `Whatsapp` class. Opens WhatsApp Web with your saved Chrome profile, searches for the contact by phone number and sends the message. |
+| [`people.py`](people.py) | Terminal menu to **add, edit and delete** people. Looks up namedays automatically. |
+| [`messages.py`](messages.py) | Terminal menu to **add or delete** messages for each tier (1–5). |
+| [`test_project.py`](test_project.py) | pytest suite covering messages, people and date matching. |
+
+## Getting started
+
+> [!IMPORTANT]
+> The app is built for **Windows**. Data and the Chrome profile are read from `C:/Users/<you>/Documents/data` and `C:/Users/<you>/AppData/Local/Google/Chrome/User Data`.
+
+### 1. Install
+
+```bash
+git clone https://github.com/eedvardss/Birthdays.git
+cd Birthdays
+pip install -r requirements.txt
+```
+
+You also need Google Chrome installed.
+
+### 2. Prepare the data folder
+
+Create `Documents/data/` containing:
+
+| File | Description |
+|---|---|
+| `people.json` | Your contacts (starts as `[]`) |
+| `tier1.json` … `tier5.json` | Message pools, e.g. `{"messages": []}` |
+| `varda_dienas.csv` | Latvian nameday calendar (`DD.MM,"Name1, Name2"`) |
+
+### 3. Log in to WhatsApp Web once
+
+Open https://web.whatsapp.com in Chrome and scan the QR code. The session is saved in your Chrome profile, so the script can reuse it.
+
+### 4. Add people and messages
+
+```bash
+python people.py      # add / edit / delete contacts
+python messages.py    # add / delete messages per tier
+```
+
+### 5. Run on startup
+
+Build an executable (for example with PyInstaller), press <kbd>Win</kbd> + <kbd>R</kbd>, type `shell:startup`, and drop the `.exe` into that folder. It will now run every time you log in.
+
+Or run it manually:
+
+```bash
+python project.py
+```
+
+## Running tests
+
+```bash
+pytest test_project.py
+```
+
+## Known limitations
+
+- Windows-only file paths.
+- WhatsApp Web's DOM changes over time, so the XPath selectors in `sendmessage.py` may need updating.
+- Phone numbers are validated as 8-digit Latvian numbers.
+
+## Disclaimer
+
+This is a personal project for automating messages from your own WhatsApp account. It is not affiliated with WhatsApp or Meta.
