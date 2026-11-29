@@ -15,11 +15,7 @@ A Python automation that sends a personalised WhatsApp greeting on your friends'
 
 <br />
 
-<a href="https://youtu.be/YL7r0Hn-G5Q">
-  <img alt="Watch the video demo on YouTube" src="https://img.youtube.com/vi/YL7r0Hn-G5Q/maxresdefault.jpg" width="720" />
-</a>
-
-<sub>▶ Click to watch the video demo</sub>
+<img alt="The WhatsApp class in sendmessage.py, open in VS Code" src="docs/demo.jpg" width="720" />
 
 </div>
 
