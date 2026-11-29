@@ -11,6 +11,7 @@ A Python automation that sends a personalised WhatsApp greeting on your friends'
 ![WhatsApp](https://img.shields.io/badge/WhatsApp_Web-automation-25D366?logo=whatsapp&logoColor=white)
 ![pytest](https://img.shields.io/badge/tested_with-pytest-0A9EDC?logo=pytest&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
+![CS50P](https://img.shields.io/badge/CS50P-final_project-A51C30?logo=harvard&logoColor=white)
 
 <br />
 
@@ -25,6 +26,9 @@ A Python automation that sends a personalised WhatsApp greeting on your friends'
 ---
 
 ## About
+
+> [!NOTE]
+> This was my final project for **[CS50P](https://cs50.harvard.edu/python/)**, Harvard's *CS50's Introduction to Programming with Python*.
 
 I often remembered a friend's birthday, decided to text them *later*, and then forgot again. This project fixes that. It runs quietly every time the computer starts. If today is someone's birthday or nameday, it opens WhatsApp Web in the background and sends them a message.
 
